@@ -1,1 +1,215 @@
-abc
+.container {
+  --ink: #1f1d3a;               /* ตัวแปรสีเข้ม ใช้กับหัวข้อ */
+  --muted: #8a8a9e;             /* ตัวแปรสีเทา ใช้กับข้อความรอง */
+  --cyan: #b8f0ff;              /* ตัวแปรสีฟ้า ใช้กับปุ่มหลัก */
+  --cyan-soft: #dff8fd;         /* ตัวแปรสีฟ้าจาง ใช้กับวงกลมตกแต่ง */
+
+  position: relative;           /* ให้วงกลมตกแต่งอ้างอิงตำแหน่งจากกล่องนี้ */
+  display: flex;                /* เรียงฝั่งซ้ายและขวาในแนวนอน */
+  align-items: center;          /* จัดให้อยู่กลางแนวตั้ง */
+  justify-content: space-between; /* ดันซ้ายและขวาให้ห่างกัน */
+  gap: 40px;                    /* ระยะห่างระหว่างซ้ายกับขวา */
+  max-width: 1100px;            /* ความกว้างสูงสุดของการ์ด */
+  min-height: 560px;            /* ความสูงต่ำสุดของการ์ด */
+  margin: 40px auto;            /* เว้นบนล่าง 40px และจัดการ์ดกลางหน้า */
+  padding: 48px 56px;           /* ระยะห่างด้านในการ์ด */
+  background: #fff;             /* พื้นหลังสีขาว */
+  border-radius: 24px;          /* มุมการ์ดโค้งมน */
+  overflow: hidden;             /* ตัดส่วนที่ล้นขอบการ์ด */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12); /* เงาใต้การ์ด */
+  font-family: "Prompt", "Kanit", sans-serif;  /* ฟอนต์ภาษาไทย */
+}
+
+.container::before {
+  content: "";                  /* จำเป็นต้องมี ไม่งั้นวงกลมไม่แสดง */
+  position: absolute;           /* วางลอย ไม่ดันเนื้อหาอื่น */
+  top: -90px;                   /* ขยับขึ้นเหนือขอบบน */
+  right: -90px;                 /* ขยับออกนอกขอบขวา */
+  width: 280px;                 /* ความกว้างวงกลม */
+  height: 280px;                /* ความสูงวงกลม */
+  background: var(--cyan-soft); /* สีฟ้าจาง */
+  border-radius: 50%;           /* ทำให้เป็นวงกลม */
+  z-index: 0;                   /* อยู่ชั้นล่างสุด */
+}
+
+.Famecontainerleft {
+  position: relative;           /* ให้ z-index ทำงาน */
+  z-index: 1;                   /* อยู่เหนือวงกลมตกแต่ง */
+  flex: 1;                      /* แบ่งพื้นที่เท่ากับฝั่งขวา */
+  max-width: 420px;             /* จำกัดความกว้างฝั่งซ้าย */
+  display: flex;                /* จัดลูกด้วย flex */
+  flex-direction: column;       /* เรียงจากบนลงล่าง */
+  gap: 20px;                    /* ระยะห่างระหว่างบล็อก */
+}
+
+.HeadText h1 {
+  margin: 0;                    /* ลบระยะห่างเริ่มต้น */
+  font-size: 2.6rem;            /* ขนาดตัวอักษรหัวข้อ */
+  line-height: 1.25;            /* ความสูงบรรทัด */
+  font-weight: 700;             /* ตัวหนา */
+  color: var(--ink);            /* สีเข้ม */
+  max-width: 9em;               /* จำกัดความกว้างเพื่อให้ตัดบรรทัดสวย */
+}
+
+.SubText1 p {
+  margin: 0;                    /* ลบระยะห่างเริ่มต้น */
+  font-size: 0.9rem;            /* ขนาดตัวอักษรคำอธิบาย */
+  line-height: 1.8;             /* บรรทัดห่างให้อ่านง่าย */
+  color: var(--muted);          /* สีเทา */
+}
+
+.Famebutton {
+  display: flex;                /* วางปุ่มเรียงแนวนอน */
+  gap: 16px;                    /* ระยะห่างระหว่างปุ่ม */
+  margin-top: 8px;              /* เว้นจากข้อความด้านบน */
+}
+
+.buttoncrate button,
+.buttonshit button {
+  padding: 12px 28px;           /* ระยะห่างด้านในปุ่ม */
+  border: none;                 /* ลบกรอบเริ่มต้น */
+  border-radius: 999px;         /* ปุ่มโค้งแบบแคปซูล */
+  font-family: inherit;         /* ใช้ฟอนต์เดียวกับส่วนอื่น */
+  font-size: 0.9rem;            /* ขนาดตัวอักษรบนปุ่ม */
+  font-weight: 600;             /* ตัวหนาปานกลาง */
+  color: #000;                  /* ตัวอักษรสีดำ */
+  cursor: pointer;              /* เมาส์เป็นรูปมือ */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18); /* เงาใต้ปุ่ม */
+  transition: transform 0.15s ease, box-shadow 0.15s ease; /* ให้ hover ลื่นไหล */
+}
+
+.buttoncrate button {
+  background: var(--cyan);      /* ปุ่มหลักสีฟ้า */
+}
+
+.buttonshit button {
+  background: #c4c4c4;          /* ปุ่มรองสีเทา */
+}
+
+.buttoncrate button:hover,
+.buttonshit button:hover {
+  transform: translateY(-2px);  /* ยกปุ่มขึ้นตอนชี้เมาส์ */
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22); /* เงาใหญ่ขึ้น */
+}
+
+.SubText2 {
+  display: flex;                /* จัดลูกด้วย flex */
+  flex-direction: column;       /* เรียงจากบนลงล่าง */
+  gap: 18px;                    /* ระยะห่างระหว่างบรรทัด */
+}
+
+.SubText2 p {
+  margin: 0;                    /* ลบระยะห่างเริ่มต้น */
+  font-size: 0.75rem;           /* ตัวอักษรเล็ก */
+  color: var(--muted);          /* สีเทา */
+}
+
+.SubText2 p:last-child {
+  padding-top: 18px;            /* ระยะระหว่างเส้นกับเบอร์โทร */
+  border-top: 1px solid #dcdce4; /* เส้นคั่นด้านบน */
+  font-size: 0.85rem;           /* เบอร์โทรใหญ่กว่าเล็กน้อย */
+  color: var(--ink);            /* สีเข้ม */
+}
+
+.Famecontainerright {
+  position: relative;           /* ให้ z-index ทำงาน */
+  z-index: 1;                   /* อยู่เหนือวงกลมตกแต่ง */
+  flex: 1;                      /* แบ่งพื้นที่เท่ากับฝั่งซ้าย */
+  display: flex;                /* จัดลูกด้วย flex */
+  flex-direction: column;       /* รูปอยู่บน กล่องสีอยู่ล่าง */
+  align-items: center;          /* จัดกลางแนวนอน */
+  gap: 24px;                    /* ระยะห่างระหว่างรูปกับกล่องสี */
+}
+
+.Image {
+  position: relative;           /* จุดอ้างอิงของปุ่มลูกศร */
+  display: flex;                /* จัดรูปด้วย flex */
+  justify-content: center;      /* จัดรูปกลางแนวนอน */
+  width: 100%;                  /* กว้างเต็มฝั่งขวา */
+}
+
+.Image img {
+  width: 100%;                  /* รูปยืดตามกล่อง */
+  max-width: 420px;             /* แต่ไม่เกิน 420px */
+  height: auto;                 /* ความสูงตามสัดส่วนรูป */
+  object-fit: contain;          /* แสดงรูปทั้งใบ ไม่เบี้ยว */
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.12)); /* เงาตามรูปทรงเสื้อ */
+}
+
+.Famecolor {
+  align-self: flex-start;       /* ชิดซ้ายของฝั่งขวา */
+  display: flex;                /* ป้ายกับวงกลมสีเรียงแนวนอน */
+  align-items: center;          /* จัดกลางแนวตั้ง */
+  gap: 12px;                    /* ระยะห่างป้ายกับวงกลมสี */
+  padding: 6px 12px;            /* ระยะห่างด้านในกล่อง */
+  background: #fff;             /* พื้นขาว */
+  border: 1px solid #ccc;       /* กรอบสีเทา */
+  border-radius: 6px;           /* มุมโค้งเล็กน้อย */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* เงาบางๆ */
+}
+
+.Shirttext p {
+  margin: 0;                    /* ลบระยะห่างเริ่มต้น */
+  font-size: 0.75rem;           /* ตัวอักษรเล็ก */
+  color: var(--ink);            /* สีเข้ม */
+}
+
+.Colors {
+  display: flex;                /* เรียงวงกลมสีแนวนอน */
+  gap: 8px;                     /* ระยะห่างระหว่างวงกลม */
+}
+
+.Colors button {
+  width: 16px;                  /* ความกว้างวงกลมสี */
+  height: 16px;                 /* ความสูงวงกลมสี */
+  padding: 0;                   /* ลบระยะห่างด้านในปุ่ม */
+  border: 2px solid transparent; /* กรอบโปร่งใส กันขนาดเปลี่ยนตอนเลือก */
+  border-radius: 50%;           /* ทำให้เป็นวงกลม */
+  cursor: pointer;              /* เมาส์เป็นรูปมือ */
+  transition: transform 0.15s ease; /* ให้ขยายตอน hover ลื่นไหล */
+}
+
+.Colors button:hover {
+  transform: scale(1.15);       /* ขยาย 15% ตอนชี้เมาส์ */
+}
+
+.active {
+  border-color: #6c4be8 !important; /* กรอบม่วงของสีที่เลือก */
+  outline: 2px solid #fff;      /* วงขาวซ้อนด้านใน */
+  outline-offset: -4px;         /* ดันวงขาวเข้าด้านใน */
+}
+
+.arrow {
+  position: absolute;           /* วางลอยภายใน .Image */
+  top: 50%;                     /* อยู่กลางแนวตั้ง */
+  transform: translateY(-50%);  /* ปรับให้กลางพอดี */
+  background: none;             /* ไม่มีพื้นหลัง */
+  border: none;                 /* ไม่มีกรอบ */
+  font-size: 2rem;              /* ขนาดลูกศร */
+  color: var(--ink);            /* สีเข้ม */
+  cursor: pointer;              /* เมาส์เป็นรูปมือ */
+}
+
+.arrowLeft {
+  left: 0;                      /* ชิดขอบซ้าย */
+}
+
+.arrowRight {
+  right: 0;                     /* ชิดขอบขวา */
+}
+
+@media (max-width: 860px) {
+  .container {
+    flex-direction: column;     /* เปลี่ยนเป็นเรียงบนลงล่าง */
+    padding: 32px 24px;         /* ลดระยะห่างด้านใน */
+    margin: 16px;               /* ลดระยะห่างรอบนอก */
+  }
+
+  .Famecontainerleft {
+    max-width: 100%;            /* ฝั่งซ้ายกว้างเต็มจอ */
+  }
+
+  .HeadText h1 {
+    font-size: 2rem;            /* ลดขนาดหัวข้อ */
+  }
+}
