@@ -192,9 +192,8 @@ const LoginPage = () => {
               className="flex h-full"
               style={{
                 width: `${(shirtImages.length + 1) * 100}%`,
-                transform: `translateX(-${
-                  shirtIndex * (100 / (shirtImages.length + 1))
-                }%)`,
+                transform: `translateX(-${shirtIndex * (100 / (shirtImages.length + 1))
+                  }%)`,
                 transition: enableTransition
                   ? "transform 750ms cubic-bezier(0.65, 0, 0.35, 1)"
                   : "none",
@@ -212,7 +211,7 @@ const LoginPage = () => {
                     src={shirt.image}
                     alt={`เสื้อ 3D สี ${shirt.name}`}
                     fill
-                    priority={index === 0}
+                    loading="eager"
                     sizes="(max-width: 768px) 100vw, 45vw"
                     className="object-contain drop-shadow-[0_20px_25px_rgba(15,23,42,0.15)]"
                   />
@@ -346,10 +345,7 @@ const LoginPage = () => {
 
               {/* ปุ่ม Google และ Facebook */}
               <div className="grid grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  className={glassSocialBtnClass}
-                >
+                <button type="button" className={glassSocialBtnClass}>
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.14)] transition-transform group-hover:scale-105">
                     <img
                       src="https://www.svgrepo.com/show/475656/google-color.svg"
@@ -361,10 +357,7 @@ const LoginPage = () => {
                   <span>Google</span>
                 </button>
 
-                <button
-                  type="button"
-                  className={glassSocialBtnClass}
-                >
+                <button type="button" className={glassSocialBtnClass}>
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.14)] transition-transform group-hover:scale-105">
                     <img
                       src="https://www.svgrepo.com/show/475647/facebook-color.svg"
