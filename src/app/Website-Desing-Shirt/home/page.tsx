@@ -4,17 +4,31 @@ import { useState } from "react";
 import styles from "@/src/styles/home.module.css";
 import Image from "next/image";
 import Shirt from "@/src/public/เสื้อสีขาว.webp";
+import shirt2 from "@/src/public/เสื้อสีดำ.png";
+import shirt3 from "@/src/public/เสื้อสีฟ้า.png";
+import shirt4 from "@/src/public/เสื้อสีชมพู.png";
 
-const colors = ["#ffffff", "#1f1d3a", "#9ccbdc", "#a3b59a"];
+// จับคู่สี ชื่อ และรูปเสื้อไว้ด้วยกัน
+const shirts = [
+  { color: "#ffffff", name: "เสื้อขาว", src: Shirt },
+  { color: "#1f1d3a", name: "เสื้อดำ", src: shirt2 },
+  { color: "#9ccbdc", name: "เสื้อฟ้า", src: shirt3 },
+  { color: "#f97dd0", name: "เสื้อชมพู", src: shirt4 },
+];
 
 const HomePage = () => {
   const [selected, setSelected] = useState(0);
+  const current = shirts[selected];
 
   return (
     <div className={styles.container}>
       <div className={styles.Famecontainerleft}>
         <div className={styles.HeadText}>
-          <h1>เสื้อที่ใช่เริ่มจากไอเดียคุณ</h1>
+          <h1>
+            เสื้อที่ใช่
+            <br />
+            เริ่มจากไอเดียคุณ
+          </h1>
         </div>
 
         <div className={styles.SubText1}>
@@ -45,7 +59,7 @@ const HomePage = () => {
           <button
             className={`${styles.arrow} ${styles.arrowLeft}`}
             onClick={() =>
-              setSelected((selected - 1 + colors.length) % colors.length)
+              setSelected((selected - 1 + shirts.length) % shirts.length)
             }
             aria-label="ก่อนหน้า"
           >
@@ -53,17 +67,16 @@ const HomePage = () => {
           </button>
 
           <Image
-            src={Shirt}
-            alt="เสื้อขาว"
+            src={current.src}
+            alt={current.name}
             width={500}
             height={500}
             priority
-            style={{ width: "100%", height: "auto" }}
           />
 
           <button
             className={`${styles.arrow} ${styles.arrowRight}`}
-            onClick={() => setSelected((selected + 1) % colors.length)}
+            onClick={() => setSelected((selected + 1) % shirts.length)}
             aria-label="ถัดไป"
           >
             ›
@@ -76,16 +89,16 @@ const HomePage = () => {
           </div>
 
           <div className={styles.Colors}>
-            {colors.map((c, i) => (
+            {shirts.map((s, i) => (
               <button
-                key={c}
+                key={s.color}
                 className={i === selected ? styles.active : ""}
                 style={{
-                  background: c,
-                  border: c === "#ffffff" ? "2px solid #ccc" : undefined,
+                  background: s.color,
+                  border: s.color === "#ffffff" ? "2px solid #ccc" : undefined,
                 }}
                 onClick={() => setSelected(i)}
-                aria-label={`สี ${c}`}
+                aria-label={`สี${s.name}`}
               />
             ))}
           </div>
