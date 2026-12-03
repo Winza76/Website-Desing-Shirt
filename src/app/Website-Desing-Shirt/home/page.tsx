@@ -50,7 +50,7 @@ const HomePage = () => {
 
         <div className={styles.SubText2}>
           <p>ออกแบบได้เอง / เห็นภาพก่อนสั่งผลิต</p>
-          <p>โทร 08 888 8888</p>
+          <p>โทร 093-5060464</p>
         </div>
       </div>
 

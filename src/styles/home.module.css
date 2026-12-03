@@ -21,7 +21,7 @@ body:has(.container) {
   align-items: stretch;         /* ให้สองฝั่งสูงเท่ากัน */
   max-width: 1200px;            /* ความกว้างสูงสุดของการ์ด */
   min-height: 640px;            /* ความสูงต่ำสุดของการ์ด */
-  margin: 60px auto;            /* เว้นบนล่าง 60px และจัดการ์ดกลางหน้า */
+  margin: 0 auto 60px;            /* เว้นบนล่าง 60px และจัดการ์ดกลางหน้า */
   padding: 0;                   /* ไม่มี padding ที่การ์ด (ไปอยู่ที่แต่ละฝั่งแทน) */
   background: rgba(255, 255, 255, 0.55); /* พื้นขาวโปร่งแสง ให้ดูเป็นกระจกฝ้า */
   backdrop-filter: blur(18px);  /* เบลอพื้นหลังที่อยู่หลังการ์ด (เอฟเฟกต์กระจก) */
@@ -293,7 +293,7 @@ body:has(.container) {
 @media (max-width: 860px) {
   .container {
     flex-direction: column;     /* เปลี่ยนเป็นเรียงบนลงล่าง */
-    margin: 16px;               /* ลดระยะห่างรอบนอก */
+    margin: 0 16px 16px;         /* ลดระยะห่างรอบนอก */
     border-radius: 28px;        /* ลดความโค้งของมุมให้พอดีจอเล็ก */
   }
 
